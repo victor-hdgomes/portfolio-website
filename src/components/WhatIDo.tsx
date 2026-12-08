@@ -87,22 +87,24 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
 
             <div className="what-content-in">
-              <h3>FRONTEND</h3>
+              <h3>SHIP PRODUCTS</h3>
               <h4>Description</h4>
               <p>
-                Fast, scalable web and mobile interfaces with modern React
-                architecture, focused on performance and user experience.
+                I take a feature from the data model to the screen someone
+                actually uses — web, mobile and the API in between. One person
+                owning the whole path means no contract gets lost in a handoff.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
+                <div className="what-tags">TypeScript</div>
                 <div className="what-tags">React</div>
                 <div className="what-tags">Next.js</div>
-                <div className="what-tags">TypeScript</div>
-                <div className="what-tags">JavaScript</div>
                 <div className="what-tags">React Native</div>
-                <div className="what-tags">HTML</div>
-                <div className="what-tags">CSS</div>
-                <div className="what-tags">UX Design</div>
+                <div className="what-tags">Node.js</div>
+                <div className="what-tags">NestJS</div>
+                <div className="what-tags">PostgreSQL</div>
+                <div className="what-tags">Prisma</div>
+                <div className="what-tags">MongoDB</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -126,23 +128,24 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>BACKEND</h3>
+              <h3>MAKE IT HOLD</h3>
               <h4>Description</h4>
               <p>
-                APIs, cloud-native services and data models built to stay
-                reliable in high-volume, mission-critical environments.
+                Systems where being wrong costs money: payments that must never
+                be counted twice, secrets that stay encrypted, workloads that
+                stopped taking four times longer than they needed to.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Node.js</div>
-                <div className="what-tags">NestJS</div>
                 <div className="what-tags">C#</div>
                 <div className="what-tags">.NET</div>
-                <div className="what-tags">Azure</div>
-                <div className="what-tags">AWS</div>
-                <div className="what-tags">SQL</div>
-                <div className="what-tags">MongoDB</div>
-                <div className="what-tags">Cosmos DB</div>
+                <div className="what-tags">Azure Functions</div>
+                <div className="what-tags">RabbitMQ</div>
+                <div className="what-tags">Docker</div>
+                <div className="what-tags">Idempotency</div>
+                <div className="what-tags">Payment APIs</div>
+                <div className="what-tags">Vitest</div>
+                <div className="what-tags">Observability</div>
               </div>
               <div className="what-arrow"></div>
             </div>

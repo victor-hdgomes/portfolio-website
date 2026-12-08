@@ -208,3 +208,28 @@
     height: auto;
   }
 }
+
+.work-links {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+  flex-wrap: wrap;
+}
+
+.work-link {
+  display: inline-block;
+  padding: 0.4em 1.1em;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 2em;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.work-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.7);
+}
