@@ -10,8 +10,28 @@ interface ParaElement extends HTMLElement {
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
 
+// addEventListener("refresh") used to run on every call, so each resize or
+// language change stacked another listener on top of the previous ones.
+let refreshHooked = false;
+
+// Elements are recreated when the language changes, so the anim/split handles
+// stored on the old nodes are unreachable. Keep a registry to revert them.
+const tracked = new Set<ParaElement>();
+
 export default function setSplitText() {
   ScrollTrigger.config({ ignoreMobileResize: true });
+
+  // Tear down previous runs first, including nodes React has since replaced,
+  // otherwise their ScrollTriggers keep animating spans that are detached.
+  tracked.forEach((el) => {
+    el.anim?.scrollTrigger?.kill();
+    el.anim?.kill();
+    if (document.contains(el)) el.split?.revert();
+    el.anim = undefined;
+    el.split = undefined;
+  });
+  tracked.clear();
+
   if (window.innerWidth < 900) return;
   const paras: NodeListOf<ParaElement> = document.querySelectorAll(".para");
   const titles: NodeListOf<ParaElement> = document.querySelectorAll(".title");
@@ -21,10 +41,7 @@ export default function setSplitText() {
 
   paras.forEach((para: ParaElement) => {
     para.classList.add("visible");
-    if (para.anim) {
-      para.anim.progress(1).kill();
-      para.split?.revert();
-    }
+    tracked.add(para);
 
     para.split = new SplitText(para, {
       type: "lines,words",
@@ -49,10 +66,7 @@ export default function setSplitText() {
     );
   });
   titles.forEach((title: ParaElement) => {
-    if (title.anim) {
-      title.anim.progress(1).kill();
-      title.split?.revert();
-    }
+    tracked.add(title);
     title.split = new SplitText(title, {
       type: "chars,lines",
       linesClass: "split-line",
@@ -76,5 +90,8 @@ export default function setSplitText() {
     );
   });
 
-  ScrollTrigger.addEventListener("refresh", () => setSplitText());
+  if (!refreshHooked) {
+    refreshHooked = true;
+    ScrollTrigger.addEventListener("refresh", () => setSplitText());
+  }
 }

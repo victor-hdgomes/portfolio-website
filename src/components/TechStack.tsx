@@ -11,6 +11,7 @@ import {
   RapierRigidBody,
 } from "@react-three/rapier";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useI18n } from "../i18n/LanguageProvider";
 
 const textureLoader = new THREE.TextureLoader();
 const imageUrls = [
@@ -126,6 +127,7 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
 }
 
 const TechStack = () => {
+  const { t } = useI18n();
   const [isActive, setIsActive] = useState(false);
 
   useEffect(() => {
@@ -172,7 +174,7 @@ const TechStack = () => {
 
   return (
     <div className="techstack">
-      <h2> My Techstack</h2>
+      <h2> {t.techstack.title}</h2>
 
       <Canvas
         shadows

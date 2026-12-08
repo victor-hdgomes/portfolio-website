@@ -1,8 +1,10 @@
 import { useEffect, useRef } from "react";
 import "./styles/WhatIDo.css";
+import { useI18n } from "../i18n/LanguageProvider";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const WhatIDo = () => {
+  const { t, lang } = useI18n();
   const containerRef = useRef<(HTMLDivElement | null)[]>([]);
   const setRef = (el: HTMLDivElement | null, index: number) => {
     containerRef.current[index] = el;
@@ -27,10 +29,12 @@ const WhatIDo = () => {
   return (
     <div className="whatIDO">
       <div className="what-box">
-        <h2 className="title">
-          W<span className="hat-h2">HAT</span>
+        <h2 className="title" key={`whatido-${lang}`}>
+          {t.whatIDo.title.l1a}
+          <span className="hat-h2">{t.whatIDo.title.l1b}</span>
           <div>
-            I<span className="do-h2"> DO</span>
+            {t.whatIDo.title.l2a}
+            <span className="do-h2">{t.whatIDo.title.l2b}</span>
           </div>
         </h2>
       </div>
@@ -87,14 +91,10 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
 
             <div className="what-content-in">
-              <h3>SHIP PRODUCTS</h3>
-              <h4>Description</h4>
-              <p>
-                I take a feature from the data model to the screen someone
-                actually uses — web, mobile and the API in between. One person
-                owning the whole path means no contract gets lost in a handoff.
-              </p>
-              <h5>Skillset & tools</h5>
+              <h3>{t.whatIDo.card1.title}</h3>
+              <h4>{t.whatIDo.descLabel}</h4>
+              <p>{t.whatIDo.card1.desc}</p>
+              <h5>{t.whatIDo.skillsLabel}</h5>
               <div className="what-content-flex">
                 <div className="what-tags">TypeScript</div>
                 <div className="what-tags">React</div>
@@ -128,14 +128,10 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>MAKE IT HOLD</h3>
-              <h4>Description</h4>
-              <p>
-                Systems where being wrong costs money: payments that must never
-                be counted twice, secrets that stay encrypted, workloads that
-                stopped taking four times longer than they needed to.
-              </p>
-              <h5>Skillset & tools</h5>
+              <h3>{t.whatIDo.card2.title}</h3>
+              <h4>{t.whatIDo.descLabel}</h4>
+              <p>{t.whatIDo.card2.desc}</p>
+              <h5>{t.whatIDo.skillsLabel}</h5>
               <div className="what-content-flex">
                 <div className="what-tags">C#</div>
                 <div className="what-tags">.NET</div>

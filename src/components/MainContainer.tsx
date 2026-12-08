@@ -9,10 +9,13 @@ import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import setSplitText from "./utils/splitText";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useI18n } from "../i18n/LanguageProvider";
 
 const TechStack = lazy(() => import("./TechStack"));
 
 const MainContainer = ({ children }: PropsWithChildren) => {
+  const { lang } = useI18n();
   const [isDesktopView, setIsDesktopView] = useState<boolean>(
     window.innerWidth > 1024
   );
@@ -28,6 +31,16 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       window.removeEventListener("resize", resizeHandler);
     };
   }, [isDesktopView]);
+
+  // New copy means new line boxes: re-split and re-measure, or the old
+  // SplitText spans keep the previous language's layout.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      setSplitText();
+      ScrollTrigger.refresh();
+    }, 60);
+    return () => window.clearTimeout(id);
+  }, [lang]);
 
   return (
     <div className="container-main">

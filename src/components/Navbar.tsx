@@ -4,11 +4,14 @@ import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import "./styles/Navbar.css";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useI18n } from "../i18n/LanguageProvider";
 
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
 export let smoother: ScrollSmoother;
 
 const Navbar = () => {
+  const { t } = useI18n();
   // Layout effect so the smoother exists before any pinned ScrollTrigger
   // (e.g. Work's useGSAP) is created; otherwise pins use the wrong pinType.
   useLayoutEffect(() => {
@@ -44,7 +47,7 @@ const Navbar = () => {
     <>
       <div className="header">
         <a href="/#" className="navbar-title" data-cursor="disable">
-          VH
+          Victor Gomes
         </a>
         <a
           href="mailto:victor.hgomes2002@gmail.com"
@@ -56,20 +59,21 @@ const Navbar = () => {
         <ul>
           <li>
             <a data-href="#about" href="#about">
-              <HoverLinks text="ABOUT" />
+              <HoverLinks text={t.nav.about} />
             </a>
           </li>
           <li>
             <a data-href="#work" href="#work">
-              <HoverLinks text="WORK" />
+              <HoverLinks text={t.nav.work} />
             </a>
           </li>
           <li>
             <a data-href="#contact" href="#contact">
-              <HoverLinks text="CONTACT" />
+              <HoverLinks text={t.nav.contact} />
             </a>
           </li>
         </ul>
+        <LanguageSwitcher />
       </div>
 
       <div className="landing-circle1"></div>

@@ -1,0 +1,47 @@
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2em;
+  background: rgba(10, 10, 14, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.lang-switch-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  padding: 0.38em 0.7em;
+  border-radius: 2em;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.lang-switch-btn:hover {
+  color: #fff;
+}
+
+.lang-switch-btn.is-active {
+  color: #0b0b10;
+  background: #fff;
+}
+
+.lang-switch-btn:focus-visible {
+  outline: 2px solid #a07cc5;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1024px) {
+  .lang-switch-btn {
+    font-size: 0.78rem;
+    padding: 0.45em 0.8em;
+  }
+}

@@ -69,3 +69,32 @@
     line-height: 2.7rem;
   }
 }
+
+/*
+  33px bold was sized for the template's single sentence. With three
+  paragraphs it swallows a phone screen, so step it down below the tablet
+  breakpoint and give the paragraphs room to breathe.
+*/
+.about-me p + p {
+  margin-top: 0.9em;
+}
+@media only screen and (max-width: 599px) {
+  .about-me {
+    padding: 36px 0 0;
+  }
+  .about-me h3 {
+    font-size: 17px;
+    letter-spacing: 4px;
+  }
+  .about-me p {
+    font-size: 19px;
+    line-height: 26px;
+    letter-spacing: 0.2px;
+  }
+}
+@media only screen and (min-width: 600px) and (max-width: 1024px) {
+  .about-me p {
+    font-size: 26px;
+    line-height: 32px;
+  }
+}

@@ -3,8 +3,10 @@ import "./styles/SocialIcons.css";
 import { TbNotes } from "react-icons/tb";
 import { useEffect } from "react";
 import HoverLinks from "./HoverLinks";
+import { useI18n } from "../i18n/LanguageProvider";
 
 const SocialIcons = () => {
+  const { t } = useI18n();
   useEffect(() => {
     const social = document.getElementById("social") as HTMLElement;
 
@@ -70,7 +72,7 @@ const SocialIcons = () => {
         href="https://www.linkedin.com/in/victor-hdgomes/"
         target="_blank"
       >
-        <HoverLinks text="RESUME" />
+        <HoverLinks text={t.nav.resume} />
         <span>
           <TbNotes />
         </span>

@@ -1,4 +1,5 @@
 import "./styles/Work.css";
+import { useI18n } from "../i18n/LanguageProvider";
 import WorkImage from "./WorkImage";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -6,61 +7,45 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-type Project = {
-  name: string;
-  category: string;
-  tools: string;
-  links?: { label: string; href: string }[];
-};
+type ProjectKey =
+  | "erp"
+  | "powercomm"
+  | "azure"
+  | "frotabank"
+  | "threed"
+  | "talk";
 
-const projects: Project[] = [
+type LinkKind = "live" | "code" | "deck";
+
+const projectMeta: { key: ProjectKey; links?: { kind: LinkKind; href: string }[] }[] = [
   {
-    name: "Gestão ERP + CRM",
-    category: "Own product · In production",
-    tools:
-      "ERP and CRM sharing one auth and one database, with collection running end to end. The ERP is the single source of financial truth, and automation reaches it only through the REST API — never the database — so business rules live in exactly one place. A payment becomes revenue only after the backend re-queries Mercado Pago and sees it approved; an HMAC signature, an idempotency key and a unique index mean a replayed webhook can never bill or message a customer twice. Next.js 16, Prisma 7, PostgreSQL, n8n on a separate VPS, 74 tests in Vitest.",
+    key: "erp",
     links: [
-      { label: "Live", href: "https://gestao-erp-crm.vercel.app" },
-      { label: "Code", href: "https://github.com/victor-hdgomes/gestao-erp-crm" },
+      { kind: "live", href: "https://gestao-erp-crm.vercel.app" },
+      { kind: "code", href: "https://github.com/victor-hdgomes/gestao-erp-crm" },
+    ],
+  },
+  { key: "powercomm" },
+  { key: "azure" },
+  { key: "frotabank" },
+  {
+    key: "threed",
+    links: [
+      { kind: "live", href: "https://scrolling-animation-eight.vercel.app" },
+      { kind: "code", href: "https://github.com/victor-hdgomes/scrolling-animation" },
     ],
   },
   {
-    name: "PowerComm Platform",
-    category: "Enterprise SaaS · Current role",
-    tools:
-      "Internal communication platform used by Globo, B3, Azul, CNN, Dasa, C&A and Embraer — 600k+ employees across 28+ countries. Full-stack work with React, Next.js, TypeScript, C#/.NET on Azure.",
-  },
-  {
-    name: "Azure Batch → Azure Functions",
-    category: "Cloud · Performance",
-    tools:
-      "Migrated critical workloads off Azure Batch onto Azure Functions, cutting execution time by roughly 75% and removing the pool warm-up that made short jobs expensive. C#, .NET, Azure.",
-  },
-  {
-    name: "Frotabank — fintech web, mobile & APIs",
-    category: "Fintech · Full Stack",
-    tools:
-      "Owned the React web app, two React Native apps and the Node.js/C# services behind systems that moved BRL 8B+ in transfers in a single semester. Led the class-to-function-component migration on apps with 100k+ downloads.",
-  },
-  {
-    name: "3D on the web",
-    category: "Own work · WebGL",
-    tools:
-      "A three-floor house that assembles itself as the page scrolls: a paused GSAP timeline scrubbed frame by frame from the scroll offset, wrapped in gsap.context() so React StrictMode's double mount can't bake displaced values into the animation targets. React Three Fiber, three.js, GSAP.",
+    key: "talk",
     links: [
-      { label: "Live", href: "https://scrolling-animation-eight.vercel.app" },
-      { label: "Code", href: "https://github.com/victor-hdgomes/scrolling-animation" },
+      { kind: "deck", href: "https://palestra-mug-ia.vercel.app" },
+      { kind: "code", href: "https://github.com/victor-hdgomes/palestra-mug-ia" },
     ],
-  },
-  {
-    name: "Speaking & community",
-    category: "MongoDB User Group · Campus Party",
-    tools:
-      "Lead the MongoDB User Group in Brasília, organising events with 200+ attendees and giving talks. Speaker at Campus Party Brasil 2025 and Campus Party Goiás 5.",
   },
 ];
 
 const Work = () => {
+  const { t } = useI18n();
   useGSAP(() => {
     // Horizontal distance the cards need to travel; recalculated on every
     // ScrollTrigger refresh (resize, lazy sections mounting, fonts loading).
@@ -105,22 +90,22 @@ const Work = () => {
     <div className="work-section" id="work">
       <div className="work-container section-container">
         <h2>
-          My <span>Work</span>
+          {t.work.title1} <span>{t.work.title2}</span>
         </h2>
         <div className="work-flex">
-          {projects.map((project, index) => (
-            <div className="work-box" key={project.name}>
+          {projectMeta.map((project, index) => (
+            <div className="work-box" key={project.key}>
               <div className="work-info">
                 <div className="work-title">
                   <h3>0{index + 1}</h3>
 
                   <div>
-                    <h4>{project.name}</h4>
-                    <p>{project.category}</p>
+                    <h4>{t.work.projects[project.key].name}</h4>
+                    <p>{t.work.projects[project.key].category}</p>
                   </div>
                 </div>
-                <h4>What it is</h4>
-                <p>{project.tools}</p>
+                <h4>{t.work.label}</h4>
+                <p>{t.work.projects[project.key].desc}</p>
                 {project.links && (
                   <div className="work-links">
                     {project.links.map((link) => (
@@ -132,13 +117,16 @@ const Work = () => {
                         data-cursor="disable"
                         className="work-link"
                       >
-                        {link.label}
+                        {t.work.links[link.kind]}
                       </a>
                     ))}
                   </div>
                 )}
               </div>
-              <WorkImage image="/images/placeholder.webp" alt={project.name} />
+              <WorkImage
+                image="/images/placeholder.webp"
+                alt={t.work.projects[project.key].name}
+              />
             </div>
           ))}
         </div>

@@ -81,3 +81,58 @@
     font-size: 18px;
   }
 }
+
+/*
+  Below 500px the header holds three things — wordmark, nav and the language
+  switcher — and they do not fit on one line. Split it into two rows instead
+  of letting them collide.
+*/
+@media only screen and (max-width: 499px) {
+  .header {
+    flex-wrap: wrap;
+    row-gap: 10px;
+    padding: 14px 0 10px;
+    align-items: center;
+  }
+  .navbar-title {
+    order: 1;
+    font-size: 13px;
+  }
+  .header .lang-switch {
+    order: 2;
+    margin-left: auto;
+  }
+  .header ul {
+    order: 3;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 0;
+    row-gap: 0;
+    font-size: 11px;
+  }
+}
+
+/*
+  The e-mail used to be absolutely centred in a header that held two items.
+  With the language switcher there are three, the nav list moved towards the
+  middle, and the two overlapped. Put the e-mail into the flex row so the
+  browser spaces all four children instead of stacking two of them.
+*/
+@media only screen and (min-width: 900px) {
+  .header {
+    align-items: center;
+    gap: 24px;
+  }
+  .navbar-connect {
+    position: static;
+    transform: none;
+    left: auto;
+    top: auto;
+    white-space: nowrap;
+  }
+  .header ul {
+    margin-left: auto;
+  }
+}
