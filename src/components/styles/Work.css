@@ -358,3 +358,72 @@
     max-height: none;
   }
 }
+
+/* The pinned section is exactly one viewport tall, so a card cannot grow:
+   whatever does not fit is simply cut off at the fold. The text block keeps
+   its natural height and the image takes the space that is left, however
+   much that is, instead of asking for a fixed 350px it may not get. */
+@media only screen and (min-width: 901px) {
+  .work-box {
+    gap: 24px;
+    padding-top: 56px;
+    padding-bottom: 56px;
+    overflow: hidden;
+  }
+  .work-info {
+    flex: 0 0 auto;
+  }
+  .work-image {
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: center;
+  }
+  .work-image-in {
+    max-height: 100%;
+    display: flex;
+  }
+  .work-image img {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    object-fit: contain;
+  }
+  .work-figure {
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+}
+
+/* Short laptops: claw back height from the text so the image keeps a share. */
+@media only screen and (min-width: 901px) and (max-height: 860px) {
+  .work-box {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    gap: 18px;
+  }
+  .work-section h2 {
+    margin-top: 48px;
+    margin-bottom: 14px;
+  }
+  .work-stack {
+    margin-top: 0.7rem;
+  }
+  .work-ctas {
+    margin-top: 0.8rem;
+  }
+}
+
+/* .work-flex asked for height: 100%, which resolves against the whole
+   container, not the space left under the heading — so the row started below
+   the title and still demanded a full viewport, hanging off the bottom by
+   however tall the title was. Taking the remainder as a flex child is what
+   it meant. min-height: 0 lets it shrink so the image inside can too. */
+@media only screen and (min-width: 901px) {
+  .work-flex {
+    height: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}
