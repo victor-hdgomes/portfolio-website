@@ -356,3 +356,28 @@ h2.landing-info-h2 {
     font-size: 75px;
   }
 }
+
+/* Above 1025px the template switched the model to a fixed, full-height canvas
+   and turned both masks off. The model is a bust, so its torso simply ends,
+   and with nothing to fade it the cut showed as a hard edge across the body.
+   Bring back only the gradient, anchored to the bottom of the canvas. */
+@media screen and (min-width: 1025px) {
+  .character-model::after {
+    display: block;
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 24vh;
+    min-height: 140px;
+    left: 0;
+    bottom: 0;
+    transform: none;
+    z-index: 3;
+    pointer-events: none;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0%,
+      var(--backgroundColor) 72%
+    );
+  }
+}

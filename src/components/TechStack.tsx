@@ -141,20 +141,25 @@ const TechStack = () => {
         .getBoundingClientRect();
       setIsActive(rect.top < window.innerHeight && rect.bottom > 0);
     };
-    document.querySelectorAll(".header a").forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          handleScroll();
-        }, 10);
-        setTimeout(() => {
-          clearInterval(interval);
-        }, 1000);
-      });
-    });
+    // A nav click animates the scroll, so poll briefly to catch the arrival.
+    const timers: number[] = [];
+    const onNavClick = () => {
+      const interval = window.setInterval(handleScroll, 10);
+      timers.push(interval);
+      timers.push(window.setTimeout(() => window.clearInterval(interval), 1000));
+    };
+    const navLinks = [...document.querySelectorAll(".header a")];
+    navLinks.forEach((elem) => elem.addEventListener("click", onNavClick));
+
     window.addEventListener("scroll", handleScroll);
+    handleScroll(); // in case the section is already on screen
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      navLinks.forEach((elem) => elem.removeEventListener("click", onNavClick));
+      timers.forEach((id) => {
+        window.clearInterval(id);
+        window.clearTimeout(id);
+      });
     };
   }, []);
   const materials = useMemo(() => {
@@ -178,6 +183,13 @@ const TechStack = () => {
 
       <Canvas
         shadows
+        // isActive already paused the physics off-screen, but the canvas kept
+        // drawing — ambient occlusion and all — the whole time the page was
+        // anywhere else. frameloop stops the render itself.
+        frameloop={isActive ? "always" : "never"}
+        // Uncapped, this full-width canvas renders four times the pixels on a
+        // 2x display, for spheres that are deliberately soft-edged.
+        dpr={[1, 1.5]}
         gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
         camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
         onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}

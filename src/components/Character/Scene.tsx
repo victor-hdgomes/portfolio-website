@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import setCharacter from "./utils/character";
 import setLighting from "./utils/lighting";
@@ -19,7 +19,6 @@ const Scene = () => {
   const sceneRef = useRef(new THREE.Scene());
   const { setLoading } = useLoading();
 
-  const [character, setChar] = useState<THREE.Object3D | null>(null);
   useEffect(() => {
     if (canvasDiv.current) {
       let rect = canvasDiv.current.getBoundingClientRect();
@@ -32,7 +31,10 @@ const Scene = () => {
         antialias: true,
       });
       renderer.setSize(container.width, container.height);
-      renderer.setPixelRatio(window.devicePixelRatio);
+      // This canvas covers the whole viewport, so on a 2x display an uncapped
+      // ratio means four times the pixels every frame for detail nobody can
+      // see on a character this size. 1.5 is the point of diminishing returns.
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1;
       canvasDiv.current.appendChild(renderer.domElement);
@@ -48,6 +50,7 @@ const Scene = () => {
       let mixer: THREE.AnimationMixer;
 
       const clock = new THREE.Clock();
+      let rafId = 0;
 
       const light = setLighting(scene);
       let progress = setProgress((value) => setLoading(value));
@@ -59,7 +62,6 @@ const Scene = () => {
           hoverDivRef.current && animations.hover(gltf, hoverDivRef.current);
           mixer = animations.mixer;
           let character = gltf.scene;
-          setChar(character);
           scene.add(character);
           headBone = character.getObjectByName("spine006") || null;
           screenLight = character.getObjectByName("screenlight") || null;
@@ -69,14 +71,14 @@ const Scene = () => {
               animations.startIntro();
             }, 2500);
           });
-          window.addEventListener("resize", () =>
-            handleResize(renderer, camera, canvasDiv, character)
-          );
+          onResize = () => handleResize(renderer, camera, canvasDiv, character);
+          window.addEventListener("resize", onResize);
         }
       });
 
       let mouse = { x: 0, y: 0 },
         interpolation = { x: 0.1, y: 0.2 };
+      let onResize: (() => void) | null = null;
 
       const onMouseMove = (event: MouseEvent) => {
         handleMouseMove(event, (x, y) => (mouse = { x, y }));
@@ -98,16 +100,38 @@ const Scene = () => {
         });
       };
 
-      document.addEventListener("mousemove", (event) => {
-        onMouseMove(event);
-      });
+      document.addEventListener("mousemove", onMouseMove);
       const landingDiv = document.getElementById("landingDiv");
       if (landingDiv) {
         landingDiv.addEventListener("touchstart", onTouchStart);
         landingDiv.addEventListener("touchend", onTouchEnd);
       }
+      // The character sits in the first screenful. Once it is scrolled past
+      // there is nothing to draw, but the loop below used to keep rendering a
+      // full-viewport scene anyway, competing with the pinned Work section
+      // for every frame.
+      //
+      // IntersectionObserver is the usual tool and does not work here: the
+      // element is position: fixed and only moves because ScrollSmoother
+      // transforms an ancestor, so the observer never reports it leaving.
+      // Reading the rect does see it. Doing that every sixth frame keeps the
+      // forced layout off the critical path while still reacting in ~100ms.
+      const el = canvasDiv.current;
+      let visible = true;
+      let frame = 0;
+
       const animate = () => {
-        requestAnimationFrame(animate);
+        rafId = requestAnimationFrame(animate);
+
+        if (frame++ % 6 === 0) {
+          const r = el.getBoundingClientRect();
+          const nowVisible = r.bottom > 0 && r.top < window.innerHeight;
+          // Drop the time spent hidden so the animation does not jump.
+          if (nowVisible && !visible) clock.getDelta();
+          visible = nowVisible;
+        }
+        if (!visible) return;
+
         if (headBone) {
           handleHeadRotation(
             headBone,
@@ -127,17 +151,21 @@ const Scene = () => {
       };
       animate();
       return () => {
+        // Without this the loop outlived the component and went on calling
+        // render on a disposed renderer.
+        cancelAnimationFrame(rafId);
         clearTimeout(debounce);
         scene.clear();
         renderer.dispose();
-        window.removeEventListener("resize", () =>
-          handleResize(renderer, camera, canvasDiv, character!)
-        );
+        // The listeners below were removed by passing a fresh arrow function,
+        // which never matches the one that was added, so each mount left its
+        // own behind.
+        if (onResize) window.removeEventListener("resize", onResize);
+        document.removeEventListener("mousemove", onMouseMove);
         if (canvasDiv.current) {
           canvasDiv.current.removeChild(renderer.domElement);
         }
         if (landingDiv) {
-          document.removeEventListener("mousemove", onMouseMove);
           landingDiv.removeEventListener("touchstart", onTouchStart);
           landingDiv.removeEventListener("touchend", onTouchEnd);
         }
