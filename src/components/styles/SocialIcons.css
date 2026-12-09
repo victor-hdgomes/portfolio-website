@@ -101,3 +101,11 @@ div.resume-button span {
     margin-top: -1.5px;
   }
 }
+
+/* Under 768px this label is rotated and fixed to the right edge, where it
+   crosses the cards. The nav carries the resume link at that size instead. */
+@media only screen and (max-width: 767px) {
+  .resume-button {
+    display: none;
+  }
+}

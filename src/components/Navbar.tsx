@@ -72,6 +72,18 @@ const Navbar = () => {
               <HoverLinks text={t.nav.contact} />
             </a>
           </li>
+          {/* Phones only: the floating resume label is rotated and fixed down
+              there, so it sits on top of the cards. It gets a row here instead
+              and is hidden from this list once there is room for it. */}
+          <li className="nav-resume">
+            <a
+              href="https://www.linkedin.com/in/victor-hdgomes/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <HoverLinks text={t.nav.resume} />
+            </a>
+          </li>
         </ul>
         <LanguageSwitcher />
       </div>

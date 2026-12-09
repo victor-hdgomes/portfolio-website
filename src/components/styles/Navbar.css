@@ -136,3 +136,13 @@
     margin-left: auto;
   }
 }
+
+/* The resume link rides in the nav only while the floating label is hidden. */
+.nav-resume {
+  display: none;
+}
+@media only screen and (max-width: 767px) {
+  .nav-resume {
+    display: block;
+  }
+}
