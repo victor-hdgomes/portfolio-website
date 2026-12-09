@@ -21,7 +21,7 @@ const projectMeta: { key: ProjectKey; links?: { kind: LinkKind; href: string }[]
   {
     key: "erp",
     links: [
-      { kind: "live", href: "https://gestao-erp-crm.vercel.app" },
+      { kind: "live", href: "https://erp.vhtecnologia.tech" },
       { kind: "code", href: "https://github.com/victor-hdgomes/gestao-erp-crm" },
     ],
   },
@@ -31,14 +31,14 @@ const projectMeta: { key: ProjectKey; links?: { kind: LinkKind; href: string }[]
   {
     key: "threed",
     links: [
-      { kind: "live", href: "https://scrolling-animation-eight.vercel.app" },
+      { kind: "live", href: "https://3d.vhtecnologia.tech" },
       { kind: "code", href: "https://github.com/victor-hdgomes/scrolling-animation" },
     ],
   },
   {
     key: "talk",
     links: [
-      { kind: "deck", href: "https://palestra-mug-ia.vercel.app" },
+      { kind: "deck", href: "https://mug.vhtecnologia.tech" },
       { kind: "code", href: "https://github.com/victor-hdgomes/palestra-mug-ia" },
     ],
   },
